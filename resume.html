@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaurav Surana | Resume</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#060816;
+      --card:#0f172a;
+      --card2:#111c34;
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --line:rgba(255,255,255,0.08);
+
+      --primary:#38bdf8;
+      --secondary:#8b5cf6;
+      --accent:#14f195;
+
+      --shadow:0 10px 40px rgba(0,0,0,0.45);
+      --radius:24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+      radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 28%),
+      radial-gradient(circle at top right, rgba(139,92,246,0.18), transparent 25%),
+      radial-gradient(circle at bottom, rgba(20,241,149,0.08), transparent 20%),
+      var(--bg);
+
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:60px 60px;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .container{
+      width:min(1200px,92%);
+      margin:auto;
+      padding:60px 0;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:50px;
+      border-radius:32px;
+      background:
+      linear-gradient(135deg, rgba(15,23,42,0.92), rgba(17,28,52,0.85));
+
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(20px);
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(56,189,248,0.18), transparent 70%);
+      top:-120px;
+      right:-100px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .name h1{
+      font-size:4rem;
+      line-height:1;
+      font-weight:800;
+      letter-spacing:-2px;
+      margin-bottom:14px;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .tagline{
+      font-size:1.05rem;
+      color:var(--muted);
+      max-width:760px;
+      line-height:1.8;
+    }
+
+    .contact{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:flex-end;
+    }
+
+    .contact a,
+    .contact span{
+      color:var(--text);
+      text-decoration:none;
+      font-size:0.95rem;
+      font-weight:500;
+      opacity:0.92;
+    }
+
+    .contact a:hover{
+      color:var(--primary);
+    }
+
+    .section-grid{
+      display:grid;
+      grid-template-columns:1.05fr 1.6fr;
+      gap:28px;
+      margin-top:32px;
+    }
+
+    .card{
+      background:rgba(15,23,42,0.72);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:30px;
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      transition:0.35s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(56,189,248,0.35);
+    }
+
+    .section-title{
+      font-size:0.82rem;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:var(--primary);
+      margin-bottom:24px;
+      font-weight:700;
+    }
+
+    .education-item,
+    .experience-item,
+    .achievement-item,
+    .volunteer-item{
+      margin-bottom:28px;
+      padding-bottom:24px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+
+    .education-item:last-child,
+    .experience-item:last-child,
+    .achievement-item:last-child,
+    .volunteer-item:last-child{
+      margin-bottom:0;
+      padding-bottom:0;
+      border:none;
+    }
+
+    .role{
+      font-size:1.08rem;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .org{
+      color:var(--primary);
+      font-weight:600;
+      margin-bottom:6px;
+    }
+
+    .date{
+      color:var(--muted);
+      font-size:0.9rem;
+      margin-bottom:10px;
+    }
+
+    p{
+      color:#dbe4f0;
+      line-height:1.8;
+      font-size:0.97rem;
+    }
+
+    ul{
+      padding-left:18px;
+      margin-top:12px;
+    }
+
+    li{
+      margin-bottom:12px;
+      line-height:1.7;
+      color:#dbe4f0;
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:16px;
+    }
+
+    .skill-box{
+      background:linear-gradient(
+      145deg,
+      rgba(56,189,248,0.08),
+      rgba(139,92,246,0.08));
+
+      border:1px solid rgba(255,255,255,0.07);
+      padding:18px;
+      border-radius:18px;
+    }
+
+    .skill-box h4{
+      font-size:0.9rem;
+      margin-bottom:10px;
+      color:var(--primary);
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .skill-box p{
+      font-size:0.92rem;
+      line-height:1.7;
+    }
+
+    .achievements{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .achievement-item{
+      background:rgba(255,255,255,0.03);
+      border-radius:18px;
+      padding:20px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .achievement-item h4{
+      margin-bottom:12px;
+      color:var(--accent);
+      font-size:1rem;
+    }
+
+    .table-wrap{
+      overflow-x:auto;
+      margin-top:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      border-radius:16px;
+      overflow:hidden;
+    }
+
+    th, td{
+      padding:14px;
+      text-align:left;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      font-size:0.92rem;
+    }
+
+    th{
+      background:rgba(56,189,248,0.08);
+      color:var(--primary);
+      font-weight:700;
+    }
+
+    .footer{
+      margin-top:34px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    .glow{
+      position:absolute;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:0.3;
+      z-index:-1;
+    }
+
+    .glow.one{
+      background:#38bdf8;
+      top:120px;
+      left:-60px;
+    }
+
+    .glow.two{
+      background:#8b5cf6;
+      bottom:60px;
+      right:-60px;
+    }
+
+    @media(max-width:1000px){
+      .section-grid{
+        grid-template-columns:1fr;
+      }
+
+      .achievements{
+        grid-template-columns:1fr;
+      }
+
+      .name h1{
+        font-size:3rem;
+      }
+
+      .contact{
+        align-items:flex-start;
+      }
+    }
+
+    @media(max-width:640px){
+      .hero{
+        padding:34px 24px;
+      }
+
+      .card{
+        padding:24px;
+      }
+
+      .name h1{
+        font-size:2.4rem;
+      }
+
+      .tagline{
+        font-size:0.95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="container">
+
+    <section class="hero">
+      <div class="topbar">
+
+        <div class="name">
+          <h1>
+            <span class="gradient">Gaurav</span> Surana
+          </h1>
+
+          <p class="tagline">
+            Chartered Accountant (ICAI — all levels cleared in first attempt) and PGP Bharat candidate at Masters' Union with proven experience in statutory audits, leadership, operations, and cross-functional execution. Passionate about business strategy, finance, and building high-impact organizations.
+          </p>
+        </div>
+
+        <div class="contact">
+          <a href="mailto:gaurav.surana@gmail.com">
+            gaurav.surana@gmail.com
+          </a>
+
+          <span>+91 99489 73654</span>
+
+          <a href="#">
+            LinkedIn Profile
+          </a>
+
+          <span>Gurugram, India</span>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="left">
+
+        <section class="card">
+          <h3 class="section-title">Education</h3>
+
+          <div class="education-item">
+            <div class="role">PGP Bharat</div>
+            <div class="org">Masters' Union</div>
+            <div class="date">Jan 2026 – Jul 2026</div>
+            <p>Class Representative</p>
+          </div>
+
+          <div class="education-item">
+            <div class="role">Chartered Accountancy</div>
+            <div class="org">Institute of Chartered Accountants of India</div>
+            <div class="date">2021 – 2026</div>
+            <p>All three levels cleared in first attempt</p>
+          </div>
+
+          <div class="education-item">
+            <div class="role">Bachelor of Commerce (B.Com.)</div>
+            <div class="org">Osmania University</div>
+            <div class="date">2021 – 2025</div>
+            <p>CGPA: 8.33 / 10</p>
+          </div>
+
+          <div class="education-item">
+            <div class="role">Class XII — Commerce (MEC)</div>
+            <div class="org">Sadhu Vaswani International School</div>
+            <div class="date">2019 – 2021</div>
+            <p>96.6% | Multiple institutional gold medals and merit awards</p>
+          </div>
+
+          <div class="education-item">
+            <div class="role">Class X — CBSE</div>
+            <div class="org">Delhi Public School</div>
+            <div class="date">2009 – 2019</div>
+            <p>95.2% | Scored 100% in Mathematics</p>
+          </div>
+
+        </section>
+
+        <section class="card" style="margin-top:28px;">
+          <h3 class="section-title">Skills</h3>
+
+          <div class="skills-grid">
+
+            <div class="skill-box">
+              <h4>Technical</h4>
+              <p>
+                Statutory Audit · Financial Analysis · IFC Reporting · Ind AS · Indian GAAP · Risk Assessment
+              </p>
+            </div>
+
+            <div class="skill-box">
+              <h4>Leadership</h4>
+              <p>
+                Cross-functional Collaboration · Communication · Time Management · Adaptability
+              </p>
+            </div>
+
+            <div class="skill-box">
+              <h4>Tools</h4>
+              <p>
+                MS Excel · MS PowerPoint · MS Word · Canva
+              </p>
+            </div>
+
+            <div class="skill-box">
+              <h4>Languages</h4>
+              <p>
+                English · Hindi · Telugu
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right">
+
+        <section class="card">
+          <h3 class="section-title">Professional Experience</h3>
+
+          <div class="experience-item">
+            <div class="role">
+              CA Article — Statutory Audit
+            </div>
+
+            <div class="org">
+              BSR & Associates LLP (KPMG Affiliate)
+            </div>
+
+            <div class="date">
+              Feb 2023 – Jan 2026 | Hyderabad
+            </div>
+
+            <ul>
+              <li>
+                Led statutory audits across listed, IPO-bound, software, FMCG, and manufacturing clients with expertise in Ind AS / Indian GAAP, IFC testing, and risk assessment.
+              </li>
+
+              <li>
+                Managed end-to-end execution of firm-wide events as part of the SOCOM team, including vendor management, budgeting, and scheduling.
+              </li>
+
+              <li>
+                Represented all CA articles at the Hyderabad location as Employee Council Representative, bridging communication between leadership and articles.
+              </li>
+
+              <li>
+                Received the ‘Encore Rising Star’ award for exceptional work quality, leadership, and adaptability.
+              </li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section class="card" style="margin-top:28px;">
+          <h3 class="section-title">Achievements</h3>
+
+          <div class="achievements">
+
+            <div class="achievement-item">
+              <h4>Professional Recognition</h4>
+              <p>
+                Awarded ‘Rising Star’, ‘Super Team’, and ‘SPOT’ awards at BSR & Associates LLP for outstanding performance and initiative.
+              </p>
+            </div>
+
+            <div class="achievement-item">
+              <h4>Business Competitions</h4>
+              <p>
+                1st Prize — ‘Tell Me Why’ business case study competition at Shri Ram College of Commerce.
+              </p>
+            </div>
+
+            <div class="achievement-item">
+              <h4>Quiz & Strategy Events</h4>
+              <p>
+                Multiple podium finishes in business quizzes and strategic competitions across premier institutions.
+              </p>
+            </div>
+
+            <div class="achievement-item">
+              <h4>Academic Excellence</h4>
+              <p>
+                Gold medals and merit awards for exceptional academic performance throughout schooling.
+              </p>
+            </div>
+
+            <div class="achievement-item">
+              <h4>Olympiads</h4>
+              <p>
+                School Rank 1 in International Commerce, Mathematics, and English Olympiads.
+              </p>
+            </div>
+
+            <div class="achievement-item">
+              <h4>Abacus Grand Master</h4>
+              <p>
+                National and state-level podium finishes in Abacus competitions at an early age.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Olympiad</th>
+                  <th>School Rank</th>
+                  <th>Zonal Rank</th>
+                  <th>International Rank</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>International Commerce</td>
+                  <td>1st</td>
+                  <td>4th</td>
+                  <td>263rd</td>
+                </tr>
+
+                <tr>
+                  <td>International Mathematics</td>
+                  <td>1st</td>
+                  <td>11th</td>
+                  <td>1,059th</td>
+                </tr>
+
+                <tr>
+                  <td>International English</td>
+                  <td>1st</td>
+                  <td>10th</td>
+                  <td>91st</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <section class="card" style="margin-top:28px;">
+          <h3 class="section-title">Volunteering & Social Service</h3>
+
+          <div class="volunteer-item">
+            <p>
+              Fundraised for elderly care through initiatives by HelpAge India and participated in awareness drives organised by Gyanshala Hyderabad.
+            </p>
+          </div>
+
+          <div class="volunteer-item">
+            <p>
+              Contributed to BSR Corporate Citizenship activities including sapling plantation drives and donation campaigns for underprivileged children.
+            </p>
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Designed with a futuristic glassmorphism-inspired UI • Modern Resume Portfolio
+    </div>
+
+  </div>
+
+</body>
+</html>
+```
